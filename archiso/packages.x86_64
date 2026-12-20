@@ -76,7 +76,7 @@ papirus-icon-theme
 noto-fonts
 noto-fonts-emoji
 ttf-jetbrains-mono-nerd
-ttf-plus-jakarta-sans
+inter-font
 
 # Shell, CLI & TUI utilities
 zsh
