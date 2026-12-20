@@ -39,6 +39,17 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Capture changelog from git history
+        working-directory: ${{ github.workspace }}
+        run: |
+          PREV_TAG="$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || true)"
+          if [ -n "${PREV_TAG}" ]; then
+            NOTES="$(git log --pretty=format:'- %s (%h)' "${PREV_TAG}..HEAD")"
+          else
+            NOTES="$(git log -n 20 --pretty=format:'- %s (%h)')"
+          fi
+          printf '%s\n' "${NOTES}" > release-changes.md
+
       - name: Initialize pacman keyring and base tools
         run: |
           pacman-key --init
@@ -149,23 +160,15 @@ jobs:
             qemu-boot.log
           retention-days: 14
 
-      - name: Generate changelog from git history
-        id: changelog
-        working-directory: ${{ github.workspace }}
+      - name: Generate release notes
         run: |
-          PREV_TAG="$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || true)"
-          if [ -n "${PREV_TAG}" ]; then
-            NOTES="$(git log --pretty=format:'- %s (%h)' "${PREV_TAG}..HEAD")"
-          else
-            NOTES="$(git log -n 20 --pretty=format:'- %s (%h)')"
-          fi
           {
             echo "## StrataOS ${{ steps.build_iso.outputs.tag_name }}"
             echo ""
             echo 'Automated `linux-zen` + Hyprland + Btrfs ISO build verified with QEMU smoke test.'
             echo ""
             echo "### Changes"
-            echo "${NOTES}"
+            cat release-changes.md
             echo ""
             echo "### Verification"
             echo '```text'
