@@ -1,0 +1,9 @@
+work/
+out/
+*.iso
+*.iso.sig
+SHA256SUMS
+qemu-boot.log
+__pycache__/
+*.pyc
+.DS_Store
