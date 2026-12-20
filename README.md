@@ -20,32 +20,6 @@ An ultra-lightweight, modular Arch-based Linux distribution engineered for fast 
 | Sudo | Passwordless (live ISO only; removed on install) |
 | Desktop | Hyprland (auto-launched on TTY1) |
 
-## Repository Layout
-
-```text
-.github/workflows/build-iso.yml   CI/CD build, cache, QEMU smoke test & release
-scripts/build.sh                  Local ISO build helper
-scripts/test-qemu.sh              Local QEMU UEFI boot tester
-archiso/
-  profiledef.sh                   archiso image metadata & permissions
-  pacman.conf                     Package repositories & parallel downloads
-  packages.x86_64                 Distribution package manifest
-  mkinitcpio.conf                 Live initramfs hooks (btrfs, zstd, plymouth)
-  efiboot/                        systemd-boot UEFI menu entries
-  syslinux/                       BIOS menu entries
-  airootfs/
-    etc/systemd/zram-generator.conf
-    etc/default/earlyoom
-    etc/sysctl.d/99-strataos.conf
-    etc/snapper/configs/root
-    etc/ufw/ufw.conf
-    etc/plymouth/plymouthd.conf
-    etc/calamares/                Full graphical installer config
-    etc/skel/.config/             Modular Wayland dotfiles & theme.toml
-    root/customize_airootfs.sh    Image customization & systemd enablement
-    usr/local/bin/osctl           System management & theming CLI
-docs/                             GitHub Pages interactive web portal
-```
 
 ## Building Locally
 
