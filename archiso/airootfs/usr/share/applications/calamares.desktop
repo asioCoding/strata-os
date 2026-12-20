@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install StrataOS
+GenericName=System Installer
+Comment=Install StrataOS to disk with Btrfs or ext4
+Exec=pkexec calamares
+Icon=calamares
+Terminal=false
+Categories=System;
+Keywords=install;strataos;arch;btrfs;calamares;

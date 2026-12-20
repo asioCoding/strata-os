@@ -1,0 +1,11 @@
+NAME="StrataOS"
+PRETTY_NAME="StrataOS Rolling (Arch Linux)"
+ID=strataos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;45;212;191"
+HOME_URL="https://github.com/strata-os/strataos"
+DOCUMENTATION_URL="https://strata-os.github.io/strataos/"
+SUPPORT_URL="https://github.com/strata-os/strataos/issues"
+BUG_REPORT_URL="https://github.com/strata-os/strataos/issues"
+LOGO=strataos

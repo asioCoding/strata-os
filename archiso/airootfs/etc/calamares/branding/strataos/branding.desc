@@ -1,0 +1,25 @@
+componentName: strataos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 960px,660px
+windowPlacement: center
+
+strings:
+  productName: StrataOS
+  shortProductName: StrataOS
+  version: Rolling
+  shortVersion: rolling
+  versionedName: StrataOS Rolling (linux-zen)
+  shortVersionedName: StrataOS Rolling
+  bootloaderEntryName: StrataOS
+  productUrl: https://github.com/strata-os/strataos
+  supportUrl: https://github.com/strata-os/strataos/issues
+
+style:
+  sidebarBackground: "#0c1014"
+  sidebarText: "#e7edf2"
+  sidebarTextSelect: "#041f1b"
+  sidebarTextHighlight: "#2dd4bf"
+
+slideshowAPI: 2

@@ -1,0 +1,17 @@
+[Unit]
+Description=StrataOS Default UFW Firewall Policy Initialization
+After=network-pre.target ufw.service
+Wants=ufw.service
+ConditionPathExists=!/var/lib/strataos-ufw-initialized
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/ufw default deny incoming
+ExecStart=/usr/bin/ufw default allow outgoing
+ExecStart=/usr/bin/ufw limit 22/tcp comment 'Rate-limited SSH'
+ExecStart=/usr/bin/ufw --force enable
+ExecStart=/usr/bin/touch /var/lib/strataos-ufw-initialized
+
+[Install]
+WantedBy=multi-user.target

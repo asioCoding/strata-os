@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=StrataOS
+Description=Minimal slate boot splash for StrataOS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/strataos
+ScriptFile=/usr/share/plymouth/themes/strataos/strataos.script

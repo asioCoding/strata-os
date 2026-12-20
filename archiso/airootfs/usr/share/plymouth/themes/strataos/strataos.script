@@ -1,0 +1,80 @@
+Window.SetBackgroundTopColor(0.043, 0.055, 0.067);
+Window.SetBackgroundBottomColor(0.027, 0.035, 0.043);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+
+title_image = Image.Text("StrataOS", 0.92, 0.95, 0.97, 1, "Plus Jakarta Sans Bold 28");
+title_sprite = Sprite(title_image);
+title_sprite.SetX(screen_w / 2 - title_image.GetWidth() / 2);
+title_sprite.SetY(screen_h * 0.44 - title_image.GetHeight() / 2);
+
+sub_image = Image.Text("linux-zen  ·  wayland", 0.52, 0.60, 0.68, 1, "JetBrains Mono 11");
+sub_sprite = Sprite(sub_image);
+sub_sprite.SetX(screen_w / 2 - sub_image.GetWidth() / 2);
+sub_sprite.SetY(title_sprite.GetY() + title_image.GetHeight() + 12);
+
+bar_w = 220;
+bar_h = 3;
+track_img = Image(bar_w, bar_h);
+for (y = 0; y < bar_h; y++) {
+  for (x = 0; x < bar_w; x++) {
+    track_img.SetPixel(x, y, 0.14, 0.19, 0.24, 1);
+  }
+}
+track_sprite = Sprite(track_img);
+track_sprite.SetX(screen_w / 2 - bar_w / 2);
+track_sprite.SetY(sub_sprite.GetY() + 36);
+
+fill_w = 64;
+fill_img = Image(fill_w, bar_h);
+for (y = 0; y < bar_h; y++) {
+  for (x = 0; x < fill_w; x++) {
+    fill_img.SetPixel(x, y, 0.176, 0.831, 0.749, 1);
+  }
+}
+fill_sprite = Sprite(fill_img);
+fill_sprite.SetY(track_sprite.GetY());
+
+frame = 0;
+fun refresh_callback() {
+  frame++;
+  phase = (Math.Sin(frame * 0.08) + 1.0) * 0.5;
+  pos_x = track_sprite.GetX() + phase * (bar_w - fill_w);
+  fill_sprite.SetX(pos_x);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+status_sprite = Sprite();
+fun message_callback(text) {
+  msg = Image.Text(text, 0.60, 0.66, 0.72, 1, "JetBrains Mono 10");
+  status_sprite.SetImage(msg);
+  status_sprite.SetX(screen_w / 2 - msg.GetWidth() / 2);
+  status_sprite.SetY(track_sprite.GetY() + 24);
+}
+Plymouth.SetMessageFunction(message_callback);
+
+prompt_sprite = Sprite();
+entry_sprite = Sprite();
+fun display_password_callback(prompt, bullets) {
+  p_img = Image.Text(prompt, 0.92, 0.95, 0.97, 1, "Plus Jakarta Sans 12");
+  prompt_sprite.SetImage(p_img);
+  prompt_sprite.SetX(screen_w / 2 - p_img.GetWidth() / 2);
+  prompt_sprite.SetY(track_sprite.GetY() + 50);
+
+  bullet_str = "";
+  for (i = 0; i < bullets; i++) {
+    bullet_str += "• ";
+  }
+  b_img = Image.Text(bullet_str, 0.176, 0.831, 0.749, 1, "JetBrains Mono 14");
+  entry_sprite.SetImage(b_img);
+  entry_sprite.SetX(screen_w / 2 - b_img.GetWidth() / 2);
+  entry_sprite.SetY(prompt_sprite.GetY() + 24);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun display_normal_callback() {
+  prompt_sprite.SetOpacity(0);
+  entry_sprite.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);

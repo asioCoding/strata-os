@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StrataOS — Modular Arch Linux Distribution</title>
+    <meta name="description" content="Ultra-lightweight Arch-based Linux distribution with linux-zen, Hyprland, centralized TOML theming, Calamares installer, and osctl CLI." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">StrataOS</a>
+      <nav class="nav">
+        <a href="#preview">Preview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#download">Download</a>
+        <a href="#flash">Flashing Guide</a>
+      </nav>
+      <a class="cta" href="#download">Get ISO</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">linux-zen · Hyprland · Btrfs · Calamares</p>
+        <h1>A lean Arch desktop wired from a single config file.</h1>
+        <p class="lead">
+          StrataOS boots under 550 MB idle with zram (zstd), earlyoom, pre-configured UFW,
+          native Btrfs snapshots, and hot-reloadable Wayland theming via <code>osctl</code>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#download">Download Latest ISO</a>
+          <a class="btn-secondary" href="https://github.com/strata-os/strataos">View Repository</a>
+        </div>
+      </section>
+
+      <section id="preview" class="section">
+        <div class="section-head">
+          <h2>Interactive osctl Terminal</h2>
+          <p>Try <code>osctl doctor</code>, <code>osctl theme list</code>, <code>osctl theme apply glacier</code>, <code>osctl reload</code>, or <code>help</code>.</p>
+        </div>
+        <div class="terminal-shell" id="terminal-shell">
+          <div class="terminal-bar">
+            <span>user@strataos:~</span>
+            <span id="active-theme-label">theme: obsidian</span>
+          </div>
+          <div class="terminal-output" id="terminal-output"></div>
+          <form class="terminal-form" id="terminal-form">
+            <span class="prompt">❯</span>
+            <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command (try: osctl doctor)" />
+          </form>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <h2>Architecture & Tooling</h2>
+        <div class="grid">
+          <article class="panel">
+            <h3>Core & Memory</h3>
+            <p>Custom releng-derived archiso profile booting <code>linux-zen</code> with <code>zram-generator</code> (zstd swap), <code>earlyoom</code>, and tuned <code>sysctl.d</code> VM/BBR parameters.</p>
+          </article>
+          <article class="panel">
+            <h3>Filesystem & Security</h3>
+            <p>Native Btrfs subvolume layout (<code>@</code>, <code>@home</code>, <code>@log</code>, <code>@pkg</code>, <code>@.snapshots</code>) managed by Snapper plus default-deny UFW enabled via systemd.</p>
+          </article>
+          <article class="panel">
+            <h3>Modular Wayland Shell</h3>
+            <p>Hyprland with VM/bare-metal software-render fallbacks, Waybar, SwayNC, Fuzzel, Swaylock-effects, Swww, Kitty + Starship + Zsh, Thunar, and custom Plymouth splash.</p>
+          </article>
+          <article class="panel">
+            <h3>Centralized Theming</h3>
+            <p>Single <code>~/.config/os-theme/theme.toml</code> drives Hyprland, Waybar, Kitty, Fuzzel, SwayNC, Swaylock, GTK3/4, and Qt6ct through <code>osctl theme apply</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="download" class="section">
+        <div class="section-head">
+          <h2>Latest Release</h2>
+          <p>Fetched directly from the GitHub Releases API.</p>
+        </div>
+        <div class="release-box" id="release-box">
+          <div class="release-row">
+            <div>
+              <p class="release-label">Release</p>
+              <p class="release-value" id="rel-tag">Checking GitHub Releases...</p>
+            </div>
+            <div>
+              <p class="release-label">Published</p>
+              <p class="release-value" id="rel-date">—</p>
+            </div>
+            <div>
+              <p class="release-label">ISO Size</p>
+              <p class="release-value" id="rel-size">—</p>
+            </div>
+          </div>
+          <div class="release-actions">
+            <a class="btn-primary disabled" id="rel-download" href="https://github.com/strata-os/strataos/releases">Open Releases</a>
+            <button class="btn-secondary" id="copy-sha" type="button">Copy SHA256 Check</button>
+          </div>
+          <pre class="code-block"><code id="sha-cmd">sha256sum -c SHA256SUMS --ignore-missing</code></pre>
+        </div>
+      </section>
+
+      <section id="flash" class="section">
+        <h2>Flashing Guide</h2>
+        <div class="grid two">
+          <article class="panel">
+            <h3>Linux / macOS (dd)</h3>
+            <pre class="code-block"><code id="cmd-dd">sudo dd bs=4M if=strataos-x86_64.iso of=/dev/sdX conv=fsync oflag=direct status=progress</code></pre>
+            <button class="btn-secondary copy-btn" data-copy="cmd-dd" type="button">Copy Command</button>
+          </article>
+          <article class="panel">
+            <h3>Ventoy (Multi-Boot USB)</h3>
+            <pre class="code-block"><code id="cmd-ventoy">sudo ventoy -i /dev/sdX && cp strataos-x86_64.iso /mnt/ventoy/</code></pre>
+            <button class="btn-secondary copy-btn" data-copy="cmd-ventoy" type="button">Copy Command</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>StrataOS · MIT License</span>
+      <span>Live login: user / live</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
