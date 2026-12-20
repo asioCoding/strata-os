@@ -69,4 +69,10 @@ osctl clean               # Prune pacman cache, orphan packages, and old journal
 
 ## License
 
-MIT — see `LICENSE`.
+## License
+
+The custom scripts, configuration files, theming engine (`osctl`), and `archiso` build profile in this repository are licensed under the **MIT License** — see [LICENSE](LICENSE) for full details.
+
+### Third-Party & ISO Packages
+
+Pre-built ISO images distributed via GitHub Releases bundle upstream packages from [Arch Linux](https://archlinux.org), including the Linux kernel (`linux-zen`), GNU utilities, Hyprland, and Calamares. Those components remain the property of their respective authors and are governed by their own open-source licenses (such as the GNU GPL, BSD, and MIT licenses). Corresponding source code for upstream packages is available via the official Arch Linux package repositories and archive.
