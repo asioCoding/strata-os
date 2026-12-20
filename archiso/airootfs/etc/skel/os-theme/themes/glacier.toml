@@ -1,0 +1,16 @@
+[meta]
+scheme = "glacier"
+mode = "dark"
+
+[colors]
+bg = "#0e1319"
+bg_alt = "#141c25"
+surface = "#1c2733"
+border = "#2f4052"
+fg = "#ebf2f7"
+fg_muted = "#90a4b8"
+accent = "#7dd3fc"
+accent_alt = "#93c5fd"
+urgent = "#fb7185"
+success = "#6ee7b7"
+warning = "#fcd34d"

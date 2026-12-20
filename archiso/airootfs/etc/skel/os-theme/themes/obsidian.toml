@@ -1,0 +1,16 @@
+[meta]
+scheme = "obsidian"
+mode = "dark"
+
+[colors]
+bg = "#0c1014"
+bg_alt = "#11171e"
+surface = "#172029"
+border = "#26323e"
+fg = "#e7edf2"
+fg_muted = "#8898a8"
+accent = "#2dd4bf"
+accent_alt = "#38bdf8"
+urgent = "#f87171"
+success = "#4ade80"
+warning = "#fbbf24"

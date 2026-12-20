@@ -1,0 +1,48 @@
+@import "colors.css";
+
+window#waybar {
+  color: @strata_fg;
+  padding: 0 10px;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  color: @strata_fg_muted;
+  background: transparent;
+  border-radius: 6px;
+}
+
+#workspaces button.active {
+  color: @strata_accent;
+  background: @strata_surface;
+}
+
+#window {
+  color: @strata_fg_muted;
+  padding-left: 8px;
+}
+
+#clock {
+  color: @strata_fg;
+  font-weight: 600;
+}
+
+#cpu,
+#memory,
+#temperature,
+#network,
+#wireplumber,
+#custom-notifications {
+  padding: 0 9px;
+  color: @strata_fg;
+  border-radius: 6px;
+}
+
+#temperature.critical,
+#network.disconnected {
+  color: @strata_urgent;
+}
+
+#custom-notifications {
+  color: @strata_accent;
+}

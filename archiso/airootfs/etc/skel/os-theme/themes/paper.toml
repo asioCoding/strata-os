@@ -1,0 +1,16 @@
+[meta]
+scheme = "paper"
+mode = "light"
+
+[colors]
+bg = "#f4f4f1"
+bg_alt = "#eaeae5"
+surface = "#ffffff"
+border = "#d2d4ce"
+fg = "#1a1d1f"
+fg_muted = "#5b6268"
+accent = "#0f766e"
+accent_alt = "#0369a1"
+urgent = "#b91c1c"
+success = "#15803d"
+warning = "#b45309"

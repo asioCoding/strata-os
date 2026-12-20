@@ -1,0 +1,48 @@
+# ~/.config/os-theme/theme.toml
+# Master single-source-of-truth configuration for StrataOS.
+# Edit values here or run `osctl customize`, then apply with `osctl theme apply`.
+
+[meta]
+scheme = "obsidian"
+mode = "dark"
+wallpaper = "~/.config/strataos/wallpaper.svg"
+
+[typography]
+ui_font = "Plus Jakarta Sans"
+mono_font = "JetBrains Mono"
+font_size = 11
+
+[window]
+gaps_in = 6
+gaps_out = 12
+border_size = 2
+corner_radius = 10
+blur_enabled = true
+animations_enabled = true
+
+[bar]
+position = "top"
+height = 34
+margin_top = 6
+margin_bottom = 0
+margin_x = 12
+
+[apps]
+terminal = "kitty"
+launcher = "fuzzel"
+browser = "firefox"
+file_manager = "thunar"
+locker = "swaylock"
+
+[colors]
+bg = "#0c1014"
+bg_alt = "#11171e"
+surface = "#172029"
+border = "#26323e"
+fg = "#e7edf2"
+fg_muted = "#8898a8"
+accent = "#2dd4bf"
+accent_alt = "#38bdf8"
+urgent = "#f87171"
+success = "#4ade80"
+warning = "#fbbf24"

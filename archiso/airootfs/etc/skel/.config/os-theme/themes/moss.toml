@@ -1,0 +1,16 @@
+[meta]
+scheme = "moss"
+mode = "dark"
+
+[colors]
+bg = "#0e1210"
+bg_alt = "#141a17"
+surface = "#1b2420"
+border = "#2c3a33"
+fg = "#e8eee9"
+fg_muted = "#8e9f94"
+accent = "#6ee7b7"
+accent_alt = "#a7f3d0"
+urgent = "#f87171"
+success = "#86efac"
+warning = "#facc15"
