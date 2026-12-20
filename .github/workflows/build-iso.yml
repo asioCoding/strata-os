@@ -91,6 +91,10 @@ jobs:
           rsvg-convert -w 2560 -h 1440 \
             archiso/airootfs/etc/skel/.config/strataos/wallpaper.svg \
             -o archiso/airootfs/etc/skel/.config/strataos/wallpaper.png
+          
+      - name: Strip Windows CRLF line endings
+        run: |
+          find archiso scripts -type f -exec sed -i 's/\r$//' {} +
 
       - name: Build ISO with mkarchiso
         id: build_iso
