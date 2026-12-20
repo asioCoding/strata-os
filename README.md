@@ -1,6 +1,6 @@
 # StrataOS
 
-An ultra-lightweight, modular Arch-based Linux distribution engineered for fast boot, low idle memory footprint (< 550 MB), native Btrfs snapshots, and single-file desktop theming.
+An ultra-lightweight, modular Arch-based Linux distribution engineered for fast boot, low idle memory footprint (< 550 MB), native Btrfs snapshots, and single-file desktop theming. Made by asioCoding and Copilot for fixes.
 
 ## Highlights
 
