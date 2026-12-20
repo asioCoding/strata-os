@@ -26,7 +26,7 @@ An ultra-lightweight, modular Arch-based Linux distribution engineered for fast 
 Requires an Arch Linux host (or container) with `archiso` installed:
 
 ```bash
-git clone https://github.com/strata-os/strataos.git
+git clone https://github.com && cd strata-os
 cd strataos
 sudo ./scripts/build.sh
 ```
